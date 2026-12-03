@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fotogram – eine kleine Fotogalerie mit Großansicht zum Durchblättern.">
+  <title>Fotogram – Fotogalerie</title>
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
+  <link rel="preload" href="./fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body onload="init()">
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="site-logo" src="./img/logo-flower.svg" alt="Fotogram Logo" width="40" height="40">
+      <span class="site-brand">Fotogram</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="intro">
+      <h1 lang="en">Your personal photo album</h1>
+    </section>
+
+    <section aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="visually-hidden">Fotos</h2>
+      <ul id="gallery" class="gallery"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="./img/logo-da.svg" alt="Developer Akademie Logo" width="36" height="32">
+        <span class="footer-logo-text">Developer Akademie</span>
+      </div>
+      <p class="footer-copyright">© 2023 Developer Akademie GmbH</p>
+    </div>
+  </footer>
+
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-counter"
+    oncancel="handleDialogCancel(event)" onclick="handleBackdropClick(event)" onkeydown="handleDialogKeydown(event)">
+    <article class="dialog-content">
+      <header class="dialog-header">
+        <h2 id="dialog-title" class="dialog-title">Alaska</h2>
+        <button id="close-button" class="icon-button close-button" onclick="closeDialog()" aria-label="Großansicht schließen">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </header>
+
+      <figure class="dialog-figure">
+        <img id="dialog-image" class="dialog-image" src="./img/alaska.jpg" alt="Alaska">
+        <figcaption id="dialog-caption" class="visually-hidden">
+          Gletscher zwischen schneebedeckten Bergen fließt in eine ruhige Bucht
+        </figcaption>
+      </figure>
+
+      <footer class="dialog-footer">
+        <button class="icon-button arrow-button" onclick="showPreviousImage()" aria-label="Vorheriges Foto anzeigen">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 12H4M10 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <p id="dialog-counter" class="dialog-counter" aria-live="polite">1 / 12</p>
+        <button class="icon-button arrow-button" onclick="showNextImage()" aria-label="Nächstes Foto anzeigen">
+          <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12h16M14 6l6 6-6 6" />
+          </svg>
+        </button>
+      </footer>
+    </article>
+  </dialog>
+
+  <script src="./templates.js"></script>
+  <script src="./script.js"></script>
+</body>
+
+</html>
